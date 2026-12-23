@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/crvouga-organization/personal/main/packages/infra/app/hosting.schema.json",
+  "services": {
+    "headless-combobox-svelte-example": {
+      "build": {
+        "dockerfile": "example/svelte/Dockerfile",
+        "context": "example/svelte"
+      },
+      "hostname": "svelte-headlesscombobox.chrisvouga.dev",
+      "port": 80,
+      "env": {
+        "PORT": "80"
+      }
+    },
+    "headless-combobox-docs": {
+      "build": {
+        "dockerfile": "./Dockerfile",
+        "context": "."
+      },
+      "hostname": "headlesscombobox.chrisvouga.dev",
+      "port": 80,
+      "env": {
+        "PORT": "80"
+      }
+    }
+  }
+}
