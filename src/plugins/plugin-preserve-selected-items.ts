@@ -11,7 +11,9 @@ export const preserveSelectedItems =
         const selectedItemsInput = initialModel.selectedItems;
         return {
           ...output,
-          events: output.events.filter(event => event.type !== 'selected-items-changed'),
+          events: output.events.filter(
+            (event) => event.type !== "selected-items-changed",
+          ),
           model: {
             ...output.model,
             selectedItems: selectedItemsInput,
@@ -23,4 +25,3 @@ export const preserveSelectedItems =
 
     return output;
   };
-

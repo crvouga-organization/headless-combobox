@@ -2,10 +2,8 @@ import { describe, expect, it } from "vitest";
 import * as Combobox from "../src";
 import { allItems, config } from "./shared";
 
-
-
 describe("combobox plugin toggle on select", () => {
-  it('unselects item if selected again', () => {
+  it("unselects item if selected again", () => {
     const initial = Combobox.init(config, {
       allItems,
       selectMode: { type: "single-select" },
@@ -19,12 +17,16 @@ describe("combobox plugin toggle on select", () => {
       model: pressed.model,
       msg: { type: "pressed-item", item },
     });
-    const unselected = Combobox.update(config, {
-      model: selected.model,
-      msg: { type: "pressed-item", item },
-    }, [Combobox.Plugins.toggleOnSelect()]);
-    
+    const unselected = Combobox.update(
+      config,
+      {
+        model: selected.model,
+        msg: { type: "pressed-item", item },
+      },
+      [Combobox.Plugins.toggleOnSelect()],
+    );
+
     expect(Combobox.toSelectedItem(config, selected.model)).toEqual(item);
     expect(Combobox.toSelectedItem(config, unselected.model)).toEqual(null);
-  })
+  });
 });

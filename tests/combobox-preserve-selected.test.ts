@@ -25,11 +25,11 @@ describe("combobox - preseve selected", () => {
       initial,
       (model) => setAllItems(model, allItems),
       (model) => pressInput(model),
-      (model) => pressItem(model, firstItem)
+      (model) => pressItem(model, firstItem),
     );
 
     const after = Combobox.chainUpdates(before, (model) =>
-      setAllItems(model, allItemsWithoutFirst)
+      setAllItems(model, allItemsWithoutFirst),
     );
 
     expect(Combobox.toSelectedItems(config, before.model)).toEqual([firstItem]);
@@ -50,19 +50,27 @@ describe("combobox - preseve selected", () => {
       (model) => setAllItems(model, allItems, configPreserve),
       (model) => pressInput(model, configPreserve),
       (model) => inputValue(model, "123", configPreserve),
-      (model) => pressItem(model, firstItem, configPreserve)
+      (model) => pressItem(model, firstItem, configPreserve),
     );
 
-    const selectedItems = Combobox.toSelectedItems(configPreserve, before.model);
+    const selectedItems = Combobox.toSelectedItems(
+      configPreserve,
+      before.model,
+    );
     const allItemsWithoutSelected = allItems.filter(
-      (item) => !selectedItems.some(selectedItem => config.toItemId(selectedItem) === config.toItemId(item))
+      (item) =>
+        !selectedItems.some(
+          (selectedItem) =>
+            config.toItemId(selectedItem) === config.toItemId(item),
+        ),
     );
 
     expect(selectedItems).toEqual([firstItem]);
     expect(allItemsWithoutSelected).not.toContain(firstItem);
     expect(allItems).toContain(firstItem);
-  
-    const after = Combobox.chainUpdates(before, 
+
+    const after = Combobox.chainUpdates(
+      before,
       (model) => inputValue(model, "456", configPreserve),
       (model) => setAllItems(model, allItemsWithoutSelected, configPreserve),
     );
@@ -91,23 +99,21 @@ describe("combobox - preseve selected", () => {
       (model) => setAllItems(model, allItems, configPreserve),
       (model) => pressInput(model, configPreserve),
       (model) => pressItem(model, firstItem, configPreserve),
-      (model) => inputValue(model, '123', configPreserve)
+      (model) => inputValue(model, "123", configPreserve),
     );
-
-    
 
     const after = Combobox.chainUpdates(
       before,
       (model) => pressInput(model, configPreserve),
       (model) => inputValue(model, "456", configPreserve),
-      (model) => setAllItems(model, allItemsWithoutFirst, configPreserve)
+      (model) => setAllItems(model, allItemsWithoutFirst, configPreserve),
     );
 
     expect(Combobox.toCurrentInputValue(configPreserve, before.model)).toEqual(
-      "123"
+      "123",
     );
     expect(Combobox.toCurrentInputValue(configPreserve, after.model)).toEqual(
-      "456"
+      "456",
     );
   });
 });

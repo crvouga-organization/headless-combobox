@@ -28,14 +28,14 @@ export const clampIndex = (index: number, length: number) => {
 
 export const uniqueBy = <T>(
   toKey: (item: T) => string | number,
-  items: T[]
+  items: T[],
 ): T[] => {
   return Array.from(yieldUnique(toKey, items));
 };
 
 export const yieldUnique = function* <T>(
   toKey: (item: T) => string | number,
-  items: Iterable<T>
+  items: Iterable<T>,
 ): Generator<T> {
   const seen = new Set<string | number>();
 
@@ -55,7 +55,7 @@ export const yieldUnique = function* <T>(
 export const intersectionLeft = <T>(
   toKey: (x: T) => string | number,
   a: Iterable<T>,
-  b: Iterable<T>
+  b: Iterable<T>,
 ): T[] => {
   return Array.from(yieldIntersectionLeft(toKey, a, b));
 };
@@ -67,7 +67,7 @@ export const intersectionLeft = <T>(
 export const yieldIntersectionLeft = function* <T>(
   toKey: (x: T) => string | number,
   a: Iterable<T>,
-  b: Iterable<T>
+  b: Iterable<T>,
 ): Generator<T> {
   const bKeys = new Set<string | number>();
 
@@ -106,7 +106,7 @@ export const yieldReverse = function* <T>(xs: T[]): Generator<T> {
 
 export const findIndex = <T>(
   predicate: (x: T) => boolean,
-  xs: Iterable<T>
+  xs: Iterable<T>,
 ): number | null => {
   let i = 0;
   for (const x of xs) {
@@ -127,7 +127,7 @@ export const findIndex = <T>(
 
 export const keepIf = function* <T>(
   predicate: (x: T, index: number) => boolean,
-  xs: Iterable<T>
+  xs: Iterable<T>,
 ): Generator<T> {
   let index = 0;
   for (const x of xs) {
@@ -148,7 +148,7 @@ export const keepIf = function* <T>(
 export const memoize = <X, Y>(
   cache: Map<string, Y>,
   keyFn: (x: X) => string,
-  fn: (x: X) => Y
+  fn: (x: X) => Y,
 ): ((x: X) => Y) => {
   return (x: X) => {
     const key = keyFn(x);

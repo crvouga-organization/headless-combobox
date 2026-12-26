@@ -224,7 +224,7 @@ describe("combobox", () => {
     });
     const FilteredItems = Combobox.toFilteredItems(config, inputted.model);
     const filteredItems = allItems.filter((item) =>
-      item.label.toLowerCase().includes("star wars")
+      item.label.toLowerCase().includes("star wars"),
     );
     expect(FilteredItems).toEqual(filteredItems);
   });
@@ -285,7 +285,7 @@ describe("combobox", () => {
       msg: { type: "pressed-item", item: randomItem },
     });
     expect(Combobox.toCurrentInputValue(config, pressedItem.model)).toEqual(
-      config.toItemInputValue(randomItem)
+      config.toItemInputValue(randomItem),
     );
   });
 
@@ -312,23 +312,23 @@ describe("combobox", () => {
       msg: {
         type: "set-all-items",
         allItems: allItems.filter(
-          (item) => config.toItemId(item) !== config.toItemId(randomItem)
+          (item) => config.toItemId(item) !== config.toItemId(randomItem),
         ),
       },
     });
 
     expect(Combobox.toSelectedItem(config, selectedItem.model)).toEqual(
-      randomItem
+      randomItem,
     );
     expect(Combobox.toCurrentInputValue(config, selectedItem.model)).toEqual(
-      config.toItemInputValue(randomItem)
+      config.toItemInputValue(randomItem),
     );
 
     expect(Combobox.toSelectedItem(config, removeSelectedItem.model)).toEqual(
-      null
+      null,
     );
     expect(
-      Combobox.toCurrentInputValue(config, removeSelectedItem.model)
+      Combobox.toCurrentInputValue(config, removeSelectedItem.model),
     ).toEqual("");
   });
 
@@ -350,17 +350,15 @@ describe("combobox", () => {
     });
 
     expect(Combobox.toCurrentInputValue(config, pressedInput.model)).toEqual(
-      ""
+      "",
     );
     expect(Combobox.toCurrentInputValue(config, selectedItem.model)).toEqual(
-      config.toItemInputValue(randomItem)
+      config.toItemInputValue(randomItem),
     );
     expect(Combobox.toSearchValue(selectedItem.model)).toEqual(
-      config.toItemInputValue(randomItem)
+      config.toItemInputValue(randomItem),
     );
   });
-
-  
 
   it("should not clear input when all items are set", () => {
     const initial = Combobox.init(config, { allItems });
@@ -368,11 +366,11 @@ describe("combobox", () => {
       { model: initial, effects: [], events: [] },
       (model) => pressInput(model),
       (model) => inputValue(model, "star wars"),
-      (model) => setAllItems(model, [{ label: "some movie", year: 2020 }])
+      (model) => setAllItems(model, [{ label: "some movie", year: 2020 }]),
     );
 
     expect(Combobox.toCurrentInputValue(config, output.model)).toEqual(
-      "star wars"
+      "star wars",
     );
   });
 
@@ -382,11 +380,11 @@ describe("combobox", () => {
       { model: initial, effects: [], events: [] },
       (model) => pressInput(model),
       (model) => inputValue(model, "star wars"),
-      (model) => setSelectedItems(model, [])
+      (model) => setSelectedItems(model, []),
     );
 
     expect(Combobox.toCurrentInputValue(config, output.model)).toEqual(
-      "star wars"
+      "star wars",
     );
   });
 
@@ -395,7 +393,7 @@ describe("combobox", () => {
       init(),
       (model) => pressInput(model),
       (model) => inputValue(model, "star wars"),
-      (model) => pressClearButton(model)
+      (model) => pressClearButton(model),
     );
 
     expect(Combobox.toCurrentInputValue(config, output.model)).toEqual("");
@@ -406,7 +404,7 @@ describe("combobox", () => {
       init(),
       (model) => pressInput(model),
       (model) => pressItem(model, Combobox.toFilteredItems(config, model)[0]),
-      (model) => pressClearButton(model)
+      (model) => pressClearButton(model),
     );
     expect(Combobox.toSelectedItem(config, output.model)).toEqual(null);
   });
@@ -418,7 +416,7 @@ describe("combobox", () => {
         selectedItemListDirection: "left-to-right",
       }),
       (model) => selectFirstThreeVisibleItems(model),
-      (model) => pressClearButton(model)
+      (model) => pressClearButton(model),
     );
 
     expect(Combobox.toSelectedItems(config, output.model)).toHaveLength(3);
@@ -434,14 +432,13 @@ describe("combobox", () => {
       (model) => pressInput(model),
       (model) => inputValue(model, "12"),
       (model) => setAllItems(model, []),
-      (model) => inputValue(model, "123")
+      (model) => inputValue(model, "123"),
     );
 
     expect(
-      Combobox.toCurrentInputValue(config, output.model) === "123"
+      Combobox.toCurrentInputValue(config, output.model) === "123",
     ).toBeTruthy();
   });
-
 
   it("should NOT clear input value when setting all items for different input", () => {
     const initial = Combobox.init(config, {
@@ -449,7 +446,7 @@ describe("combobox", () => {
       inputMode: {
         type: "search-mode",
         inputValue: "123",
-      }
+      },
     });
 
     const output = Combobox.chainUpdates(
@@ -457,11 +454,11 @@ describe("combobox", () => {
       (model) => pressInput(model),
       (model) => inputValue(model, "123"),
       (model) => setAllItems(model, []),
-      (model) => inputValue(model, "456")
+      (model) => inputValue(model, "456"),
     );
 
     expect(
-      Combobox.toCurrentInputValue(config, output.model) === "456"
+      Combobox.toCurrentInputValue(config, output.model) === "456",
     ).toBeTruthy();
   });
 
@@ -475,11 +472,11 @@ describe("combobox", () => {
       (model) => pressInput(model),
       (model) => inputValue(model, "12"),
       (model) => setSelectedItems(model, []),
-      (model) => inputValue(model, "123")
+      (model) => inputValue(model, "123"),
     );
 
     expect(
-      Combobox.toCurrentInputValue(config, output.model) === "123"
+      Combobox.toCurrentInputValue(config, output.model) === "123",
     ).toBeTruthy();
   });
 
@@ -493,11 +490,11 @@ describe("combobox", () => {
       (model) => pressInput(model),
       (model) => inputValue(model, "123"),
       (model) => setSelectedItems(model, []),
-      (model) => inputValue(model, "456")
+      (model) => inputValue(model, "456"),
     );
 
     expect(
-      Combobox.toCurrentInputValue(config, output.model) === "456"
+      Combobox.toCurrentInputValue(config, output.model) === "456",
     ).toBeTruthy();
-  });  
+  });
 });

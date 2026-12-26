@@ -50,13 +50,13 @@ export const initConfig = <TItem>({
  */
 export const simpleFilter = <TItem>(
   config: Config<TItem>,
-  model: Model<TItem>
+  model: Model<TItem>,
 ) => {
   return model.allItems.filter((item) =>
     config
       .toItemInputValue(item)
       .toLowerCase()
-      .includes(toCurrentInputValue(config, model).toLowerCase())
+      .includes(toCurrentInputValue(config, model).toLowerCase()),
   );
 };
 
@@ -301,7 +301,7 @@ export const update = <TItem>(
   }: {
     model: Model<TItem>;
     msg: Msg<TItem>;
-  }
+  },
 ): {
   model: Model<TItem>;
   effects: Effect<TItem>[];
@@ -563,7 +563,7 @@ const updateModel = <T>(
   }: {
     model: Model<T>;
     msg: Msg<T>;
-  }
+  },
 ): Model<T> => {
   const { toItemInputValue, toItemId, deterministicFilter } = config;
   switch (model.type) {
@@ -587,7 +587,7 @@ const updateModel = <T>(
 
         case "pressed-unselect-button": {
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(msg.item)
+            (selection) => toItemId(selection) !== toItemId(msg.item),
           );
           if (isNonEmpty(removed)) {
             return { ...model, selected: removed };
@@ -600,7 +600,7 @@ const updateModel = <T>(
             ...model,
             type: "selection_focused",
             focusedIndex: model.selected.findIndex(
-              (item) => toItemId(item) === toItemId(msg.item)
+              (item) => toItemId(item) === toItemId(msg.item),
             ),
           };
         }
@@ -664,7 +664,7 @@ const updateModel = <T>(
 
         case "pressed-unselect-button": {
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(msg.item)
+            (selection) => toItemId(selection) !== toItemId(msg.item),
           );
           if (isNonEmpty(removed)) {
             return { ...model, selected: removed };
@@ -677,7 +677,7 @@ const updateModel = <T>(
             ...model,
             type: "selection_focused",
             focusedIndex: model.selected.findIndex(
-              (item) => toItemId(item) === toItemId(msg.item)
+              (item) => toItemId(item) === toItemId(msg.item),
             ),
           };
         }
@@ -784,8 +784,8 @@ const updateModel = <T>(
 
           const selectedIndex = filtered.findIndex((item) =>
             model.selected.some(
-              (selection) => toItemId(item) === toItemId(selection)
-            )
+              (selection) => toItemId(item) === toItemId(selection),
+            ),
           );
 
           if (selectedIndex === -1) {
@@ -800,7 +800,7 @@ const updateModel = <T>(
 
           const highlightIndex = circularIndex(
             selectedIndex + delta,
-            filtered.length
+            filtered.length,
           );
 
           return {
@@ -823,7 +823,7 @@ const updateModel = <T>(
 
         case "pressed-unselect-button": {
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(msg.item)
+            (selection) => toItemId(selection) !== toItemId(msg.item),
           );
           if (isNonEmpty(removed)) {
             return { ...model, selected: removed };
@@ -900,7 +900,7 @@ const updateModel = <T>(
           }
 
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(pressedItem)
+            (selection) => toItemId(selection) !== toItemId(pressedItem),
           );
 
           if (isNonEmpty(removed)) {
@@ -940,7 +940,7 @@ const updateModel = <T>(
           const delta = msg.key === "arrow-down" ? 1 : -1;
           const highlightIndex = circularIndex(
             model.highlightIndex + delta,
-            filtered.length
+            filtered.length,
           );
           return { ...model, highlightIndex: highlightIndex };
         }
@@ -984,7 +984,7 @@ const updateModel = <T>(
           }
 
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(enteredItem)
+            (selection) => toItemId(selection) !== toItemId(enteredItem),
           );
 
           if (isNonEmpty(removed)) {
@@ -1009,7 +1009,7 @@ const updateModel = <T>(
 
         case "pressed-unselect-button": {
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(msg.item)
+            (selection) => toItemId(selection) !== toItemId(msg.item),
           );
           if (isNonEmpty(removed)) {
             return { ...model, selected: removed };
@@ -1022,7 +1022,7 @@ const updateModel = <T>(
             ...model,
             type: "selection_focused",
             focusedIndex: model.selected.findIndex(
-              (item) => toItemId(item) === toItemId(msg.item)
+              (item) => toItemId(item) === toItemId(msg.item),
             ),
           };
         }
@@ -1224,7 +1224,7 @@ const updateModel = <T>(
           const delta = msg.key === "arrow-down" ? 1 : -1;
           const highlightIndex = circularIndex(
             model.highlightIndex + delta,
-            filtered.length
+            filtered.length,
           );
           return {
             ...model,
@@ -1312,14 +1312,14 @@ const updateModel = <T>(
                 ? -1
                 : 1
               : model.mode.selectedItemsDirection === "left-to-right"
-              ? msg.key === "arrow-left"
-                ? -1
-                : 1
-              : 0;
+                ? msg.key === "arrow-left"
+                  ? -1
+                  : 1
+                : 0;
 
           const selectedItemHighlightIndexNew = clampIndex(
             model.focusedIndex + delta,
-            model.selected.length
+            model.selected.length,
           );
           return {
             ...model,
@@ -1362,7 +1362,7 @@ const updateModel = <T>(
 
         case "pressed-backspace-key": {
           const removedHighlightedIndex = model.selected.filter(
-            (_, index) => index !== model.focusedIndex
+            (_, index) => index !== model.focusedIndex,
           );
 
           if (isNonEmpty(removedHighlightedIndex)) {
@@ -1383,12 +1383,12 @@ const updateModel = <T>(
 
         case "pressed-unselect-button": {
           const removed = model.selected.filter(
-            (selection) => toItemId(selection) !== toItemId(msg.item)
+            (selection) => toItemId(selection) !== toItemId(msg.item),
           );
           if (isNonEmpty(removed)) {
             const selectedItemHighlightIndex = clampIndex(
               model.focusedIndex,
-              removed.length
+              removed.length,
             );
             return {
               ...model,
@@ -1408,7 +1408,7 @@ const updateModel = <T>(
             ...model,
             type: "selection_focused",
             focusedIndex: model.selected.findIndex(
-              (item) => toItemId(item) === toItemId(msg.item)
+              (item) => toItemId(item) === toItemId(msg.item),
             ),
           };
         }
@@ -1482,7 +1482,7 @@ const toggleSelected = <T>({
   }
 
   const removed = model.selected.filter(
-    (selection) => config.toItemId(selection) !== config.toItemId(item)
+    (selection) => config.toItemId(selection) !== config.toItemId(item),
   );
 
   if (isNonEmpty(removed)) {
@@ -1504,7 +1504,7 @@ const toggleSelected = <T>({
 const addSelected = <TItem>(
   mode: Mode,
   item: TItem,
-  selected: NonEmpty<TItem>
+  selected: NonEmpty<TItem>,
 ): NonEmpty<TItem> => {
   if (mode.type === "single-select") {
     return [item];
@@ -1562,7 +1562,7 @@ const updatePressedHorizontalKey = <T>({
 
 const modelToInputValue = <TItem>(
   config: Config<TItem>,
-  model: Model<TItem>
+  model: Model<TItem>,
 ): string => {
   if (model.selectOnly) {
     const emptyItem = model.allItems.find((item) => config.isEmptyItem(item));
@@ -1611,7 +1611,7 @@ const clampIndex = (index: number, length: number) => {
  * Utility function to determine if any item is selected.
  */
 export const isSelected = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is SelectedState<TItem> => {
   return (
     model.type === "selected__focused__opened" ||
@@ -1632,7 +1632,7 @@ export type SelectedState<TItem> =
  * Utility function to determine if in unselected state
  */
 export const isUnselected = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is UnselectedState<TItem> => {
   return (
     model.type === "selected__focused__opened" ||
@@ -1652,7 +1652,7 @@ export type UnselectedState<TItem> = Exclude<
  * Utility function to determine if the dropdown is opened.
  */
 export const isOpened = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is OpenedState<TItem> => {
   return (
     model.type === "selected__focused__opened" ||
@@ -1673,7 +1673,7 @@ export type OpenedState<TItem> =
  * Utility function to determine if the dropdown is closed.
  */
 export const isClosed = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is ClosedState<TItem> => {
   return !isOpened(model);
 };
@@ -1685,7 +1685,7 @@ export type ClosedState<TItem> = Exclude<ModelState<TItem>, OpenedState<TItem>>;
  * Utility function to determine if any item is highlighted.
  */
 export const isHighlighted = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is HighlightedState<TItem> => {
   return (
     model.type === "selected__focused__opened__highlighted" ||
@@ -1694,8 +1694,7 @@ export const isHighlighted = <TItem>(
 };
 
 export type HighlightedState<TItem> =
-  | UnselectedFocusedOpenedHighlighted
-  | SelectedFocusedOpenedHighlighted<TItem>;
+  UnselectedFocusedOpenedHighlighted | SelectedFocusedOpenedHighlighted<TItem>;
 
 /**
  * @group Selectors
@@ -1703,7 +1702,7 @@ export type HighlightedState<TItem> =
  * Utility function to determine if input is blurred.
  */
 export const isBlurred = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is UnselectedBlurred | SelectedBlurred<TItem> => {
   return (
     model.type === "unselected__blurred" || model.type === "selected__blurred"
@@ -1716,7 +1715,7 @@ export type BlurredState<TItem> = UnselectedBlurred | SelectedBlurred<TItem>;
  * @description
  */
 export const isSelectionFocused = <T>(
-  model: ModelState<T>
+  model: ModelState<T>,
 ): model is SelectionFocused<T> => {
   return model.type === "selection_focused";
 };
@@ -1727,7 +1726,7 @@ export const isSelectionFocused = <T>(
  * Utility function to determine if input is focused.
  */
 export const isFocused = <TItem>(
-  model: ModelState<TItem>
+  model: ModelState<TItem>,
 ): model is FocusedState<TItem> => {
   return !isBlurred(model);
 };
@@ -1743,7 +1742,7 @@ export type FocusedState<TItem> = Exclude<
  */
 export const toCurrentInputValue = <TItem>(
   config: Config<TItem>,
-  model: Model<TItem>
+  model: Model<TItem>,
 ): string => {
   if (model.selectOnly) {
     return modelToInputValue(config, model);
@@ -1780,7 +1779,7 @@ export const toCurrentInputValue = <TItem>(
  */
 export const toHighlightedItem = <TItem>(
   config: Config<TItem>,
-  model: Model<TItem>
+  model: Model<TItem>,
 ): TItem | null => {
   switch (model.type) {
     case "unselected__blurred":
@@ -1810,12 +1809,12 @@ export const toHighlightedItem = <TItem>(
 export const isItemHighlighted = <TItem>(
   config: Config<TItem>,
   model: Model<TItem>,
-  item: TItem
+  item: TItem,
 ): boolean => {
   const highlightedItem = toHighlightedItem(config, model);
   return Boolean(
     highlightedItem &&
-      config.toItemId(highlightedItem) === config.toItemId(item)
+    config.toItemId(highlightedItem) === config.toItemId(item),
   );
 };
 
@@ -1874,7 +1873,7 @@ export const toSelectedItem = <TItem>(model: Model<TItem>): TItem | null => {
 export const isItemSelected = <TItem>(
   { toItemId }: Pick<Config<TItem>, "toItemId">,
   model: Model<TItem>,
-  item: TItem
+  item: TItem,
 ): boolean => {
   switch (model.type) {
     case "selection_focused":
@@ -1883,7 +1882,7 @@ export const isItemSelected = <TItem>(
     case "selected__focused__closed":
     case "selected__focused__opened__highlighted": {
       return model.selected.some(
-        (selection) => toItemId(selection) === toItemId(item)
+        (selection) => toItemId(selection) === toItemId(item),
       );
     }
 
@@ -1903,7 +1902,7 @@ export const isItemSelected = <TItem>(
  */
 export const isItemIndexHighlighted = <TItem>(
   model: Model<TItem>,
-  index: number
+  index: number,
 ): boolean => {
   switch (model.type) {
     case "unselected__blurred":
@@ -1931,7 +1930,7 @@ export const isItemIndexHighlighted = <TItem>(
 export const isItemSelectedAndHighlighted = <TItem>(
   config: Config<TItem>,
   model: Model<TItem>,
-  item: TItem
+  item: TItem,
 ): boolean => {
   return (
     isItemSelected(config, model, item) &&
@@ -1947,12 +1946,12 @@ export const isItemSelectedAndHighlighted = <TItem>(
 export const isSelectedItemFocused = <T>(
   config: Config<T>,
   model: Model<T>,
-  selectedItem: T
+  selectedItem: T,
 ) => {
   return (
     isSelectionFocused(model) &&
     model.selected.findIndex(
-      (item) => config.toItemId(item) === config.toItemId(selectedItem)
+      (item) => config.toItemId(item) === config.toItemId(selectedItem),
     ) === model.focusedIndex
   );
 };
@@ -1963,10 +1962,7 @@ export const isSelectedItemFocused = <T>(
  * This type represents all the possible states of an item
  */
 export type ItemStatus =
-  | "selected-and-highlighted"
-  | "selected"
-  | "highlighted"
-  | "unselected";
+  "selected-and-highlighted" | "selected" | "highlighted" | "unselected";
 
 /**
  * @group Selectors
@@ -1976,7 +1972,7 @@ export type ItemStatus =
 export const toItemStatus = <TItem>(
   config: Config<TItem>,
   model: Model<TItem>,
-  item: TItem
+  item: TItem,
 ): ItemStatus => {
   if (isItemSelectedAndHighlighted(config, model, item)) {
     return "selected-and-highlighted";
@@ -2014,7 +2010,7 @@ export const toFilteredItems = <T>(config: Config<T>, model: Model<T>): T[] => {
  * This helper function converts a keyboard event key property to a message.
  **/
 export const keyToMsg = <T>(
-  key: string
+  key: string,
 ): Msg<T> & { shouldPreventDefault?: boolean } => {
   const eq = (a: string, b: string) =>
     a.toLowerCase().trim() === b.toLowerCase().trim();
@@ -2067,7 +2063,7 @@ export const keyToMsg = <T>(
 };
 
 export const toSelectedItemDirection = <T>(
-  model: Model<T>
+  model: Model<T>,
 ): SelectedItemsDirection | null => {
   if (model.mode.type === "multi-select") {
     return model.mode.selectedItemsDirection;
@@ -2141,7 +2137,7 @@ export const runEffects = <T>(
     scrollItemIntoView: (item: T) => void;
     focusInput: () => void;
     focusSelectedItem: (selectedIem: T) => void;
-  }
+  },
 ) => {
   for (const effect of effects) {
     switch (effect.type) {

@@ -3,7 +3,7 @@ import type { Config, Effect, Model } from "./combobox";
 export const handleEffects = <T>(
   config: Config<T>,
   model: Model<T>,
-  effects: Effect<T>[]
+  effects: Effect<T>[],
 ): void => {
   for (const effect of effects) {
     handleEffect({ config, model, effect });
@@ -15,7 +15,6 @@ export const toInputProps = <T>(config: Config<T>, model: Model<T>) => {
     id: `${config.namespace}-combobox-input`,
   };
 };
-
 
 export const toListBoxProps = <T>(config: Config<T>) => {
   return {
@@ -50,14 +49,18 @@ const handleEffect = <T>({
       return;
     }
     case "scroll-item-into-view": {
-        const listboxProps = toListBoxProps(config);
-        const listbox = document.getElementById(listboxProps.id);
-        if(!listbox){ return}
+      const listboxProps = toListBoxProps(config);
+      const listbox = document.getElementById(listboxProps.id);
+      if (!listbox) {
+        return;
+      }
 
-      const option = listbox.querySelector(`[data-option-index="${effect.index}"]`);
+      const option = listbox.querySelector(
+        `[data-option-index="${effect.index}"]`,
+      );
 
-      if(!option){
-        return
+      if (!option) {
+        return;
       }
       option?.scrollIntoView({});
       return;

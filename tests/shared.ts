@@ -140,7 +140,9 @@ export const config = Combobox.initConfig<Item>({
   toItemInputValue: (item) => item.label,
 });
 
-export const init = (selectMode: Combobox.SelectMode = {type: 'single-select'}): Combobox.Output<Item> => {
+export const init = (
+  selectMode: Combobox.SelectMode = { type: "single-select" },
+): Combobox.Output<Item> => {
   const model = Combobox.init(config, {
     allItems,
     selectMode,
@@ -166,21 +168,32 @@ export const focusInput = (model: Combobox.Model<Item>) => {
   });
 };
 
-export const pressInput = (model: Combobox.Model<Item>, configOverride: Combobox.Config<Item> = config) => {
+export const pressInput = (
+  model: Combobox.Model<Item>,
+  configOverride: Combobox.Config<Item> = config,
+) => {
   return Combobox.update(configOverride, {
     model,
     msg: { type: "pressed-input" },
   });
 };
 
-export const inputValue = (model: Combobox.Model<Item>, inputValue: string, configOverride: Combobox.Config<Item> = config) => {
+export const inputValue = (
+  model: Combobox.Model<Item>,
+  inputValue: string,
+  configOverride: Combobox.Config<Item> = config,
+) => {
   return Combobox.update(configOverride, {
     model,
     msg: { type: "inputted-value", inputValue },
   });
 };
 
-export const pressItem = (model: Combobox.Model<Item>, item: Item, configOverride: Combobox.Config<Item> = config) => {
+export const pressItem = (
+  model: Combobox.Model<Item>,
+  item: Item,
+  configOverride: Combobox.Config<Item> = config,
+) => {
   return Combobox.update(configOverride, {
     model,
     msg: { type: "pressed-item", item },
@@ -188,7 +201,7 @@ export const pressItem = (model: Combobox.Model<Item>, item: Item, configOverrid
 };
 
 export const initMultiSelect = (
-  selectedItemListDirection: Combobox.SelectedItemListDirection
+  selectedItemListDirection: Combobox.SelectedItemListDirection,
 ) => {
   return Combobox.init(config, {
     allItems: allItems,
@@ -209,7 +222,7 @@ const selectVisibleItem = (model: Combobox.Model<Item>, index: number) => {
     (model) =>
       Combobox.update(config, { model, msg: { type: "pressed-input" } }),
     ...pressesDown,
-    (model) => pressEnter(model)
+    (model) => pressEnter(model),
   );
 };
 
@@ -218,7 +231,7 @@ export const selectFirstThreeVisibleItems = (model: Combobox.Model<Item>) => {
     { model, effects: [], events: [] },
     (model) => selectVisibleItem(model, 0),
     (model) => selectVisibleItem(model, 1),
-    (model) => selectVisibleItem(model, 2)
+    (model) => selectVisibleItem(model, 2),
   );
 };
 
@@ -271,7 +284,11 @@ export const pressBackspace = (model: Combobox.Model<Item>) => {
   });
 };
 
-export const setAllItems = (model: Combobox.Model<Item>, allItems: Item[], configOverride: Combobox.Config<Item> = config) => {
+export const setAllItems = (
+  model: Combobox.Model<Item>,
+  allItems: Item[],
+  configOverride: Combobox.Config<Item> = config,
+) => {
   return Combobox.update(configOverride, {
     model,
     msg: { type: "set-all-items", allItems },
@@ -280,7 +297,7 @@ export const setAllItems = (model: Combobox.Model<Item>, allItems: Item[], confi
 
 export const setSelectedItems = (
   model: Combobox.Model<Item>,
-  selectedItems: Item[]
+  selectedItems: Item[],
 ) => {
   return Combobox.update(config, {
     model,

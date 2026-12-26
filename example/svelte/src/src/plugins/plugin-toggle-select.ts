@@ -17,19 +17,19 @@ export const toggleOnSelect =
       msg.type === "pressed-enter-key"
         ? toHighlightedItem(config, input.model)
         : msg.type === "pressed-item"
-        ? msg.item
-        : null;
+          ? msg.item
+          : null;
 
     if (inputtedItem === null) {
       return output;
     }
 
     const itemWasSelected = input.model.selectedItems.some(
-      (x) => config.toItemId(x) === config.toItemId(inputtedItem)
+      (x) => config.toItemId(x) === config.toItemId(inputtedItem),
     );
 
     const itemIsSelected = output.model.selectedItems.some(
-      (x) => config.toItemId(x) === config.toItemId(inputtedItem)
+      (x) => config.toItemId(x) === config.toItemId(inputtedItem),
     );
 
     if (itemWasSelected && itemIsSelected) {

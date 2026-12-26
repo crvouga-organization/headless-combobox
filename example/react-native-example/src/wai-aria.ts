@@ -142,7 +142,7 @@ const selectedListItemId = <T>({ namespace, toItemId }: Config<T>, item: T) => {
  */
 const ariaSelectedList = <T>(config: Config<T>, model: Model<T>) => {
   const highlightedSelectedItem = isSelectionFocused(model)
-    ? model.selected[model.focusedIndex] ?? null
+    ? (model.selected[model.focusedIndex] ?? null)
     : null;
   return {
     id: selectedListId(config),
@@ -152,7 +152,7 @@ const ariaSelectedList = <T>(config: Config<T>, model: Model<T>) => {
       ? {
           "aria-activedescendant": selectedListItemId(
             config,
-            highlightedSelectedItem
+            highlightedSelectedItem,
           ),
         }
       : {}),
