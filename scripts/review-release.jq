@@ -11,7 +11,7 @@ def allowed:
 
 .format_version == "1.2" and .errored == false and
 (.resource_changes | type == "array" and length > 0) and
-any(.resource_changes[]; .mode == "managed") and
+all(.resource_changes[]; .mode == "managed") and
 all(.resource_changes[]; allowed) and
 all(.resource_drift[]?; allowed) and
 all(.checks[]?; .status == "pass" or .status == "unknown") and
@@ -20,16 +20,9 @@ all(.checks[]?; .status == "pass" or .status == "unknown") and
   "module.service[\"headless-combobox-docs\"].graphql_mutation.image",
   "module.service[\"headless-combobox-docs\"].graphql_mutation.regions",
   "module.service[\"headless-combobox-docs\"].graphql_mutation.settings",
-  "module.service[\"headless-combobox-docs\"].railway_custom_domain.this",
-  "module.service[\"headless-combobox-docs\"].railway_service.this",
-  "module.service[\"headless-combobox-docs\"].railway_variable_collection.this",
   "module.service[\"headless-combobox-svelte-example\"].graphql_mutation.image",
   "module.service[\"headless-combobox-svelte-example\"].graphql_mutation.regions",
-  "module.service[\"headless-combobox-svelte-example\"].graphql_mutation.settings",
-  "module.service[\"headless-combobox-svelte-example\"].railway_custom_domain.this",
-  "module.service[\"headless-combobox-svelte-example\"].railway_service.this",
-  "module.service[\"headless-combobox-svelte-example\"].railway_variable_collection.this",
-  "railway_project.this"
+  "module.service[\"headless-combobox-svelte-example\"].graphql_mutation.settings"
 ] | sort) and
 all(.resource_changes[] | select(.mode == "managed");
     .change.actions == ["no-op"] or
