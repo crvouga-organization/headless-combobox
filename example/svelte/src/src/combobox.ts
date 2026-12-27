@@ -52,7 +52,7 @@ export type Config<T> = {
 
 export const defaultDeterministicFilterCacheKeyFn = <T>(
   config: Pick<Config<T>, "toItemId">,
-  model: Model<T>
+  model: Model<T>,
 ): string => {
   const inputVal =
     model.inputMode.type === "search-mode" ? model.inputMode.inputValue : "";
@@ -256,7 +256,7 @@ export const init = <T>(
     highlightMode?: HighlightMode;
     filteredItemLimit?: number;
     disableCloseOnSelect?: boolean;
-  }
+  },
 ): Model<T> => {
   return {
     type: "blurred",
@@ -464,7 +464,7 @@ export type Plugin<T> = (input: {
 export const update = <T>(
   config: Config<T>,
   input: Input<T>,
-  plugins: Plugin<T>[] = []
+  plugins: Plugin<T>[] = [],
 ): Output<T> => {
   const output = updateMain<T>()(config, input);
 
@@ -507,7 +507,7 @@ export const chainUpdates = <T>(
       effects: acc.effects.concat(updated.effects),
       events: acc.events.concat(updated.events),
     },
-    ...rest
+    ...rest,
   );
 };
 
@@ -525,7 +525,7 @@ const updateClearButton =
             return initOutput({ ...model, selectedItems: [] });
           }
           return initOutput(model);
-        }
+        },
       );
     }
 
@@ -544,7 +544,7 @@ const updateMain =
 
 const updateMainToBeRefactored = <T>(
   config: Config<T>,
-  input: Input<T>
+  input: Input<T>,
 ): Output<T> => {
   /**
    *
@@ -557,7 +557,7 @@ const updateMainToBeRefactored = <T>(
         ...input.model,
         skipOnce: removeFirst(
           (m) => m === input.msg.type,
-          input.model.skipOnce
+          input.model.skipOnce,
         ),
       },
       effects: [],
@@ -698,12 +698,12 @@ const updateMainToBeRefactored = <T>(
 export const didSelectedItemsChange = <T>(
   config: Config<T>,
   prev: Model<T>,
-  next: Model<T>
+  next: Model<T>,
 ): boolean => {
   const intersected = intersectionLeft(
     config.toItemId,
     prev.selectedItems,
-    next.selectedItems
+    next.selectedItems,
   );
 
   return (
@@ -726,7 +726,7 @@ const updateSetters = <T>({
       const selectedItemsNew = intersectionLeft(
         config.toItemId,
         model.selectedItems,
-        msg.allItems
+        msg.allItems,
       );
 
       return {
@@ -741,7 +741,7 @@ const updateSetters = <T>({
       const allItemsNew = toNextAllItems(
         config,
         model.allItems,
-        msg.selectedItems
+        msg.selectedItems,
       );
 
       const modelNew: Model<T> = {
@@ -759,7 +759,7 @@ const updateSetters = <T>({
         return resetInputValue({ config, model: modelNew });
       }
 
-      if(isBlurred(modelNew)) {
+      if (isBlurred(modelNew)) {
         return resetInputValue({ config, model: modelNew });
       }
 
@@ -808,7 +808,7 @@ const updateSetters = <T>({
 const toNextAllItems = <T>(
   config: Config<T>,
   allItems: T[],
-  selectedItems: T[]
+  selectedItems: T[],
 ): T[] => {
   const allItemsNew: T[] = [];
   const selectedItemsById = new Map<string | number, T>();
@@ -845,7 +845,7 @@ const updateModel = <T>(
   }: {
     model: Model<T>;
     msg: Msg<T>;
-  }
+  },
 ): Model<T> => {
   const { toItemId } = config;
   switch (model.type) {
@@ -897,7 +897,7 @@ const updateModel = <T>(
             focusedIndex:
               findIndex(
                 (item) => toItemId(item) === toItemId(msg.item),
-                yieldSelectedItems(config, model)
+                yieldSelectedItems(config, model),
               ) ?? 0,
           };
         }
@@ -935,14 +935,14 @@ const updateModel = <T>(
             return setHasSearched(
               setInputValue(
                 closedToOpened({ ...model, selectedItems: [] }),
-                ""
+                "",
               ),
-              false
+              false,
             );
           }
           return setHasSearched(
             setInputValue(closedToOpened(model), msg.inputValue),
-            true
+            true,
           );
         }
 
@@ -985,7 +985,7 @@ const updateModel = <T>(
             focusedIndex:
               findIndex(
                 (item) => toItemId(item) === toItemId(msg.item),
-                yieldSelectedItems(config, model)
+                yieldSelectedItems(config, model),
               ) ?? 0,
           };
         }
@@ -1125,13 +1125,13 @@ const updateModel = <T>(
             model.selectMode.type === "multi-select"
               ? 0
               : msg.key === "arrow-down"
-              ? 1
-              : -1;
+                ? 1
+                : -1;
 
           const highlightIndex = toNextHighlightIndex(
             model.highlightMode,
             selectedItemIndex + delta,
-            filtered.length
+            filtered.length,
           );
 
           return {
@@ -1249,7 +1249,7 @@ const updateModel = <T>(
           }
           return setHasSearched(
             setInputValue({ ...model, type: "focused-opened" }, msg.inputValue),
-            true
+            true,
           );
         }
 
@@ -1259,7 +1259,7 @@ const updateModel = <T>(
           const highlightIndex = toNextHighlightIndex(
             model.highlightMode,
             model.highlightIndex + delta,
-            filtered.length
+            filtered.length,
           );
           return {
             ...model,
@@ -1289,9 +1289,9 @@ const updateModel = <T>(
         }
 
         case "pressed-escape-key": {
-          return { 
+          return {
             ...model,
-             type: "focused-closed" 
+            type: "focused-closed",
           };
         }
 
@@ -1299,8 +1299,8 @@ const updateModel = <T>(
           const removed = Array.from(
             keepIf(
               (x) => toItemId(x) !== toItemId(msg.item),
-              yieldSelectedItems(config, model)
-            )
+              yieldSelectedItems(config, model),
+            ),
           );
 
           return { ...model, selectedItems: removed };
@@ -1378,14 +1378,14 @@ const updateModel = <T>(
                 ? -1
                 : 1
               : model.selectMode.selectedItemListDirection === "left-to-right"
-              ? msg.key === "arrow-left"
-                ? -1
-                : 1
-              : 0;
+                ? msg.key === "arrow-left"
+                  ? -1
+                  : 1
+                : 0;
 
           const selectedItemHighlightIndexNew = clampIndex(
             model.focusedIndex + delta,
-            toSelectedItems(config, model).length
+            toSelectedItems(config, model).length,
           );
           return {
             ...model,
@@ -1424,7 +1424,7 @@ const updateModel = <T>(
                 ...model,
                 type: "focused-opened",
               },
-              toInputValue({ config, model })
+              toInputValue({ config, model }),
             );
           }
           if (toSearchValue(model) === "") {
@@ -1434,7 +1434,7 @@ const updateModel = <T>(
                 selectedItems: [],
                 type: "focused-opened",
               },
-              msg.inputValue
+              msg.inputValue,
             );
           }
           return setInputValue(
@@ -1443,12 +1443,12 @@ const updateModel = <T>(
 
               type: "focused-opened",
             },
-            msg.inputValue
+            msg.inputValue,
           );
         }
 
         case "pressed-key":
-        case "pressed-enter-key": 
+        case "pressed-enter-key":
         case "pressed-escape-key": {
           return clearInputValue({ ...model, type: "focused-closed" });
         }
@@ -1457,8 +1457,8 @@ const updateModel = <T>(
           const removedHighlightedIndex = Array.from(
             keepIf(
               (_, index) => index !== model.focusedIndex,
-              yieldSelectedItems(config, model)
-            )
+              yieldSelectedItems(config, model),
+            ),
           );
 
           return clearInputValue({
@@ -1472,14 +1472,14 @@ const updateModel = <T>(
           const removedOne = Array.from(
             keepIf(
               (x) => toItemId(x) !== toItemId(msg.item),
-              yieldSelectedItems(config, model)
-            )
+              yieldSelectedItems(config, model),
+            ),
           );
 
           if (isNonEmpty(removedOne)) {
             const selectedItemHighlightIndex = clampIndex(
               model.focusedIndex,
-              removedOne.length
+              removedOne.length,
             );
             return {
               ...model,
@@ -1501,7 +1501,7 @@ const updateModel = <T>(
             focusedIndex:
               findIndex(
                 (item) => toItemId(item) === toItemId(msg.item),
-                yieldSelectedItems(config, model)
+                yieldSelectedItems(config, model),
               ) ?? 0,
           };
         }
@@ -1555,7 +1555,7 @@ const closedToOpened = <T>(model: Model<T>): Model<T> => {
         ...model,
         type: "focused-opened",
       },
-      false
+      false,
     );
   }
   return { ...model, type: "focused-opened" };
@@ -1571,10 +1571,10 @@ const focusedToBlurred = <T>(config: Config<T>, model: Model<T>): Model<T> => {
         ...model,
         type: "blurred",
       },
-      false
-    )
+      false,
+    );
     const resetted = resetInputValue({ config, model: modelNew });
-    return resetted
+    return resetted;
   }
   return resetInputValue({ config, model: { ...model, type: "blurred" } });
 };
@@ -1650,7 +1650,7 @@ const toggleSelected = <T>({
 
 const toSelectedItemIndex = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): number | null => {
   const selectedItemIdSet = new Set<string | number>();
   for (const item of yieldSelectedItems(config, model)) {
@@ -1722,7 +1722,7 @@ const addSelected = <T>({
   }
 
   const selectedItemsNew = Array.from(
-    yieldUnique(config.toItemId, [item, ...model.selectedItems])
+    yieldUnique(config.toItemId, [item, ...model.selectedItems]),
   );
 
   return {
@@ -1747,8 +1747,8 @@ export const removeSelectedItem = <T>({
   const removed = Array.from(
     keepIf(
       (x) => config.toItemId(x) !== config.toItemId(item),
-      yieldSelectedItems(config, model)
-    )
+      yieldSelectedItems(config, model),
+    ),
   );
 
   return {
@@ -1879,7 +1879,7 @@ const toInputValue = <T>({
 export const toNextHighlightIndex = <T>(
   highlightMode: HighlightMode,
   highlightIndexNew: number,
-  filteredItemLength: number
+  filteredItemLength: number,
 ): number => {
   if (highlightMode.type === "circular") {
     return circularIndex(highlightIndexNew, filteredItemLength);
@@ -1901,7 +1901,7 @@ export const toNextHighlightIndex = <T>(
  */
 export const isSelected = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): model is SelectedState<T> => {
   return isNonEmpty(toSelectedItems(config, model));
 };
@@ -1913,7 +1913,7 @@ export type SelectedState<T> = Model<T> & { selectedItems: NonEmpty<T> };
  * Utility function to determine if in unselected state
  */
 export const isUnselected = <T>(
-  model: ModelState
+  model: ModelState,
 ): model is UnselectedState<T> => {
   return (
     model.type === "focused-opened" ||
@@ -1953,7 +1953,7 @@ export type ClosedState = Exclude<ModelState, OpenedState>;
  * Utility function to determine if any item is highlighted.
  */
 export const isHighlighted = (
-  model: ModelState
+  model: ModelState,
 ): model is FocusedOpenedHighlighted => {
   return model.type === "focused-opened-highlighted";
 };
@@ -1972,7 +1972,7 @@ export const isBlurred = (model: ModelState): model is Blurred => {
  *
  */
 export const isSelectedItemHighlighted = (
-  model: ModelState
+  model: ModelState,
 ): model is HighlightedSelected => {
   return model.type === "highlighted-selected";
 };
@@ -1994,7 +1994,7 @@ export type FocusedState = Exclude<ModelState, Blurred>;
  */
 export const toCurrentInputValue = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): string => {
   if (model.inputMode.type === "select-only") {
     return toInputValue({ config, model });
@@ -2014,7 +2014,7 @@ export const toCurrentInputValue = <T>(
  */
 export const toHighlightedItem = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): T | null => {
   if (model.type !== "focused-opened-highlighted") {
     return null;
@@ -2048,12 +2048,12 @@ export const toHighlightedIndex = <T>(model: Model<T>): number => {
 export const isItemHighlighted = <T>(
   config: Config<T>,
   model: Model<T>,
-  item: T
+  item: T,
 ): boolean => {
   const highlightedItem = toHighlightedItem(config, model);
   return Boolean(
     highlightedItem &&
-      config.toItemId(highlightedItem) === config.toItemId(item)
+    config.toItemId(highlightedItem) === config.toItemId(item),
   );
 };
 
@@ -2075,7 +2075,7 @@ const sortSelectedItems = <T>(config: Config<T>, model: Model<T>): T[] => {
 
 export const yieldSelectedItems = function* <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): Generator<T> {
   if (
     model.selectMode.type === "multi-select" &&
@@ -2097,7 +2097,7 @@ export const yieldSelectedItems = function* <T>(
  */
 export const toSelectedItem = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): T | null => {
   for (const selectedItem of yieldSelectedItems(config, model)) {
     return selectedItem;
@@ -2113,7 +2113,7 @@ export const toSelectedItem = <T>(
 export const isItemSelected = <T>(
   config: Config<T>,
   model: Model<T>,
-  item: T
+  item: T,
 ): boolean => {
   for (const selectedItem of yieldSelectedItems(config, model)) {
     if (config.toItemId(selectedItem) === config.toItemId(item)) {
@@ -2130,7 +2130,7 @@ export const isItemSelected = <T>(
  */
 export const isItemIndexHighlighted = <T>(
   model: Model<T>,
-  index: number
+  index: number,
 ): boolean => {
   switch (model.type) {
     case "focused-opened-highlighted": {
@@ -2150,7 +2150,7 @@ export const isItemIndexHighlighted = <T>(
 export const isItemSelectedAndHighlighted = <T>(
   config: Config<T>,
   model: Model<T>,
-  item: T
+  item: T,
 ): boolean => {
   return (
     isItemSelected(config, model, item) &&
@@ -2166,13 +2166,13 @@ export const isItemSelectedAndHighlighted = <T>(
 export const isSelectedItemFocused = <T>(
   config: Config<T>,
   model: Model<T>,
-  selectedItem: T
+  selectedItem: T,
 ) => {
   return (
     isSelectedItemHighlighted(model) &&
     findIndex(
       (item) => config.toItemId(item) === config.toItemId(selectedItem),
-      yieldSelectedItems(config, model)
+      yieldSelectedItems(config, model),
     ) === model.focusedIndex
   );
 };
@@ -2192,7 +2192,7 @@ export type SelectedItemStatus = "focused" | "blurred";
 export const toSelectedItemStatus = <T>(
   config: Config<T>,
   model: Model<T>,
-  item: T
+  item: T,
 ): SelectedItemStatus => {
   if (isSelectedItemFocused(config, model, item)) {
     return "focused";
@@ -2207,10 +2207,7 @@ export const toSelectedItemStatus = <T>(
  * This type represents all the possible states of an item
  */
 export type ItemStatus =
-  | "selected-and-highlighted"
-  | "selected"
-  | "highlighted"
-  | "unselected";
+  "selected-and-highlighted" | "selected" | "highlighted" | "unselected";
 
 export const isNavigatingWithKeyboard = <T>(model: Model<T>): boolean => {
   return (
@@ -2229,7 +2226,7 @@ export type ItemStatusDetailed =
 export const toItemStatusDetailed = <T>(
   config: Config<T>,
   model: Model<T>,
-  item: T
+  item: T,
 ): ItemStatusDetailed => {
   const isSelected = isItemSelected(config, model, item);
 
@@ -2264,7 +2261,7 @@ export const toItemStatusDetailed = <T>(
 export const toItemStatus = <T>(
   config: Config<T>,
   model: Model<T>,
-  item: T
+  item: T,
 ): ItemStatus => {
   const isSelected = isItemSelected(config, model, item);
   const isHighlighted = isItemHighlighted(config, model, item);
@@ -2286,7 +2283,7 @@ export const toItemStatus = <T>(
 
 export const yieldFilteredItems = function* <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): Generator<T> {
   //
   //
@@ -2354,7 +2351,7 @@ export const toFilteredItemsMemoized = <T>(config: Config<T>) => {
     },
     (model: Model<T>): T[] => {
       return toFilteredItems(config, model);
-    }
+    },
   );
 };
 
@@ -2371,7 +2368,7 @@ type RenderItem<T> = {
 };
 export const yieldRenderItemsMemoized = function* <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): Generator<RenderItem<T>> {
   const selectedItemIdSet = new Set<string | number>();
   for (const item of yieldSelectedItems(config, model)) {
@@ -2393,10 +2390,10 @@ export const yieldRenderItemsMemoized = function* <T>(
         isSelected && isHighlighted
           ? "selected-and-highlighted"
           : isSelected
-          ? "selected"
-          : isHighlighted
-          ? "highlighted"
-          : "unselected",
+            ? "selected"
+            : isHighlighted
+              ? "highlighted"
+              : "unselected",
       inputValue: config.toItemInputValue(item),
       aria: ariaItem(config, model, item),
     };
@@ -2411,7 +2408,7 @@ export const yieldRenderItemsMemoized = function* <T>(
  */
 export const yieldRenderItems = function* <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): Generator<RenderItem<T>> {
   const selectedItemIdSet = new Set<string | number>();
   for (const item of yieldSelectedItems(config, model)) {
@@ -2433,10 +2430,10 @@ export const yieldRenderItems = function* <T>(
         isSelected && isHighlighted
           ? "selected-and-highlighted"
           : isSelected
-          ? "selected"
-          : isHighlighted
-          ? "highlighted"
-          : "unselected",
+            ? "selected"
+            : isHighlighted
+              ? "highlighted"
+              : "unselected",
       inputValue: config.toItemInputValue(item),
       aria: ariaItem(config, model, item),
     };
@@ -2446,14 +2443,14 @@ export const yieldRenderItems = function* <T>(
 
 export const toRenderItemsMemozied = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): RenderItem<T>[] => {
   return Array.from(yieldRenderItemsMemoized(config, model));
 };
 
 export const toRenderItems = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): RenderItem<T>[] => {
   return Array.from(yieldRenderItems(config, model));
 };
@@ -2471,7 +2468,7 @@ type RenderSelectedItem<T> = {
 };
 export const yieldRenderSelectedItems = function* <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): Generator<RenderSelectedItem<T>> {
   for (const item of yieldSelectedItems(config, model)) {
     yield {
@@ -2485,7 +2482,7 @@ export const yieldRenderSelectedItems = function* <T>(
 };
 export const toRenderSelectedItems = <T>(
   config: Config<T>,
-  model: Model<T>
+  model: Model<T>,
 ): RenderSelectedItem<T>[] => {
   return Array.from(yieldRenderSelectedItems(config, model));
 };
@@ -2498,7 +2495,7 @@ export const toRenderSelectedItems = <T>(
  * This helper function converts a keyboard event key property to a message.
  **/
 export const keyToMsg = <T>(
-  key: string
+  key: string,
 ): Msg<T> & { shouldPreventDefault?: boolean } => {
   const eq = (a: string, b: string) =>
     a.toLowerCase().trim() === b.toLowerCase().trim();
@@ -2551,7 +2548,7 @@ export const keyToMsg = <T>(
 };
 
 export const toSelectedItemDirection = <T>(
-  model: Model<T>
+  model: Model<T>,
 ): SelectedItemListDirection | null => {
   if (model.selectMode.type === "multi-select") {
     return model.selectMode.selectedItemListDirection;
@@ -2599,7 +2596,7 @@ export const handleEffects = <T>(
     focusInput: () => void;
     focusSelectedItem: (selectedIem: T) => void;
     blurInput?: () => void;
-  }
+  },
 ) => {
   for (let i = 0; i < effects.length; i++) {
     const effect = effects[i];
@@ -2635,7 +2632,7 @@ export const handleEvents = <T>(
   handlers: {
     onInputValueChanged?: () => void;
     onSelectedItemsChanged?: () => void;
-  }
+  },
 ) => {
   for (const event of events) {
     switch (event.type) {

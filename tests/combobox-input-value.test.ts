@@ -9,7 +9,7 @@ import {
   pressEscape,
   pressInput,
   pressItem,
-  setSelectedItems
+  setSelectedItems,
 } from "./shared";
 
 describe("combobox input value", () => {
@@ -29,7 +29,7 @@ describe("combobox input value", () => {
       (model) => pressInput(model),
       (model) => pressItem(model, item),
       (model) => inputValue(model, item.label.substring(0, 1)),
-      (model) => setSelectedItems(model, [item])
+      (model) => setSelectedItems(model, [item]),
     );
     const expected = item.label.substring(0, 1);
     const actual = Combobox.toState(config, output.model).inputValue;
@@ -53,43 +53,14 @@ describe("combobox input value", () => {
       (model) => pressInput(model),
       (model) => pressItem(model, itemA),
       (model) => inputValue(model, itemA.label.substring(0, 1)),
-      (model) => setSelectedItems(model, [itemB])
+      (model) => setSelectedItems(model, [itemB]),
     );
     const expected = itemA.label.substring(0, 1);
     const actual = Combobox.toState(config, output.model).inputValue;
     expect(actual).toEqual(expected);
-  })
+  });
 
-  it('should reset input value after setting selected items when input is blurred', () => {
-    const initial = Combobox.init(config, {
-      allItems,
-      selectMode: { type: "single-select" },
-    });
-    const itemA = { ...allItems[0] };
-    const itemB = { ...allItems[1] };
-    
-
-    const before = Combobox.chainUpdates(
-      {
-        model: initial,
-        effects: [],
-        events: [],
-      },
-      (model) => pressInput(model),
-      (model) => pressItem(model, itemA),
-      (model) => inputValue(model, itemA.label.substring(0, 1)),
-    );
-    const after = Combobox.chainUpdates(
-      before,
-      (model) => blurInput(model),
-      (model) => setSelectedItems(model, [itemB]),
-    )
-
-    expect(Combobox.toState(config, before.model).inputValue).toEqual(itemA.label.substring(0, 1));
-    expect(Combobox.toState(config, after.model).inputValue).toEqual(itemB.label);
-  })
-
-  it('BUGFIX should reset input value after setting selected items when input is blurred and then focus again', () => {
+  it("should reset input value after setting selected items when input is blurred", () => {
     const initial = Combobox.init(config, {
       allItems,
       selectMode: { type: "single-select" },
@@ -106,18 +77,51 @@ describe("combobox input value", () => {
       (model) => pressInput(model),
       (model) => pressItem(model, itemA),
       (model) => inputValue(model, itemA.label.substring(0, 1)),
-      (model) => blurInput(model),
-      (model) => setSelectedItems(model, [itemB]),
     );
     const after = Combobox.chainUpdates(
       before,
-      (model) => pressInput(model),
-    )
-    expect(Combobox.toState(config, before.model).inputValue).toEqual(itemB.label);
-    expect(Combobox.toState(config, after.model).inputValue).toEqual(itemB.label);
-  })
+      (model) => blurInput(model),
+      (model) => setSelectedItems(model, [itemB]),
+    );
 
-  it('BUGFIX should NOT reset input value after navigating dropdown', () => {
+    expect(Combobox.toState(config, before.model).inputValue).toEqual(
+      itemA.label.substring(0, 1),
+    );
+    expect(Combobox.toState(config, after.model).inputValue).toEqual(
+      itemB.label,
+    );
+  });
+
+  it("BUGFIX should reset input value after setting selected items when input is blurred and then focus again", () => {
+    const initial = Combobox.init(config, {
+      allItems,
+      selectMode: { type: "single-select" },
+    });
+    const itemA = { ...allItems[0] };
+    const itemB = { ...allItems[1] };
+
+    const before = Combobox.chainUpdates(
+      {
+        model: initial,
+        effects: [],
+        events: [],
+      },
+      (model) => pressInput(model),
+      (model) => pressItem(model, itemA),
+      (model) => inputValue(model, itemA.label.substring(0, 1)),
+      (model) => blurInput(model),
+      (model) => setSelectedItems(model, [itemB]),
+    );
+    const after = Combobox.chainUpdates(before, (model) => pressInput(model));
+    expect(Combobox.toState(config, before.model).inputValue).toEqual(
+      itemB.label,
+    );
+    expect(Combobox.toState(config, after.model).inputValue).toEqual(
+      itemB.label,
+    );
+  });
+
+  it("BUGFIX should NOT reset input value after navigating dropdown", () => {
     const initial = Combobox.init(config, {
       allItems,
       selectMode: { type: "single-select" },
@@ -139,22 +143,24 @@ describe("combobox input value", () => {
       before,
       (model) => pressArrowDown(model),
       (model) => pressEscape(model),
-      (model) => pressArrowDown(model)
-    )
+      (model) => pressArrowDown(model),
+    );
 
-    expect(Combobox.toState(config, before.model).inputValue).toEqual(itemA.label.substring(0, 1));
-    expect(Combobox.toState(config, after.model).inputValue).toEqual(itemA.label.substring(0, 1));
-    
-  })
+    expect(Combobox.toState(config, before.model).inputValue).toEqual(
+      itemA.label.substring(0, 1),
+    );
+    expect(Combobox.toState(config, after.model).inputValue).toEqual(
+      itemA.label.substring(0, 1),
+    );
+  });
 
-  it('should reset input value after setting selected items when input is blurred', () => {
+  it("should reset input value after setting selected items when input is blurred", () => {
     const initial = Combobox.init(config, {
       allItems,
       selectMode: { type: "single-select" },
     });
     const itemA = { ...allItems[0] };
     const itemB = { ...allItems[1] };
-    
 
     const before = Combobox.chainUpdates(
       {
@@ -170,11 +176,15 @@ describe("combobox input value", () => {
       before,
       (model) => setSelectedItems(model, [itemB]),
       (model) => blurInput(model),
-    )
+    );
 
-    expect(Combobox.toState(config, before.model).inputValue).toEqual(itemA.label.substring(0, 1));
-    expect(Combobox.toState(config, after.model).inputValue).toEqual(itemB.label);
-  })
+    expect(Combobox.toState(config, before.model).inputValue).toEqual(
+      itemA.label.substring(0, 1),
+    );
+    expect(Combobox.toState(config, after.model).inputValue).toEqual(
+      itemB.label,
+    );
+  });
 
   it("should set search value to input value when selected item is set when selected items is empty", () => {
     const initial = Combobox.init(config, {
@@ -191,7 +201,7 @@ describe("combobox input value", () => {
       },
       (model) => pressInput(model),
       (model) => setSelectedItems(model, [randomItem]),
-      (model) => pressInput(model)
+      (model) => pressInput(model),
     );
 
     const before = Combobox.toSearchValue(initial);
@@ -204,8 +214,7 @@ describe("combobox input value", () => {
     expect(actualInputValue).toEqual(expected);
   });
 
-
-  it('should clear input value when nothing is selected and input is blurred', () => {
+  it("should clear input value when nothing is selected and input is blurred", () => {
     const initial = Combobox.init(config, {
       allItems,
     });
@@ -217,20 +226,20 @@ describe("combobox input value", () => {
         events: [],
       },
       (model) => pressInput(model),
-      (model) => inputValue(model, 'a'),
+      (model) => inputValue(model, "a"),
       (model) => blurInput(model),
       (model) => pressInput(model),
     );
 
-    const expected = '';
+    const expected = "";
     const actual = Combobox.toState(config, output.model).inputValue;
     expect(actual).toEqual(expected);
-  })
+  });
 
-  it('should set input value to selected item when input is blurred', () => {
+  it("should set input value to selected item when input is blurred", () => {
     const initial = Combobox.init(config, {
       allItems,
-      selectMode: { type: 'single-select' }
+      selectMode: { type: "single-select" },
     });
 
     const item = allItems[0];
@@ -250,12 +259,12 @@ describe("combobox input value", () => {
     const expected = config.toItemInputValue(item);
     const actual = Combobox.toState(config, output.model).inputValue;
     expect(actual).toEqual(expected);
-  })
+  });
 
-  it('should set input value to selected item when input is blurred and there is a search value', () => {
+  it("should set input value to selected item when input is blurred and there is a search value", () => {
     const initial = Combobox.init(config, {
       allItems,
-      selectMode: { type: 'single-select' }
+      selectMode: { type: "single-select" },
     });
 
     const selectedItem = allItems[0];
@@ -268,7 +277,7 @@ describe("combobox input value", () => {
       },
       (model) => pressInput(model),
       (model) => pressItem(model, selectedItem),
-      (model) => inputValue(model, 'a'),
+      (model) => inputValue(model, "a"),
       (model) => blurInput(model),
       (model) => pressInput(model),
     );
@@ -276,5 +285,5 @@ describe("combobox input value", () => {
     const expected = config.toItemInputValue(selectedItem);
     const actual = Combobox.toState(config, output.model).inputValue;
     expect(actual).toEqual(expected);
-  })
+  });
 });

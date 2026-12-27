@@ -44,7 +44,7 @@ describe("combobox multi select", () => {
         Combobox.update(config, {
           model,
           msg: { type: "pressed-item", item: allItems[1] },
-        })
+        }),
     );
 
     expect(Combobox.toSelectedItems(config, output.model)).toEqual([
@@ -53,38 +53,41 @@ describe("combobox multi select", () => {
     ]);
   });
 
-
   it("clears input when selected", () => {
     const inputtedText = Combobox.chainUpdates(
-        {
-          model: initMultiSelect(),
-          effects: [],
-          events: [],
-        },
-        (model) =>
-          Combobox.update(config, {
-            model,
-            msg: { type: "pressed-input" },
-          }),
-          (model) =>
+      {
+        model: initMultiSelect(),
+        effects: [],
+        events: [],
+      },
+      (model) =>
         Combobox.update(config, {
-            model,
-            msg: { type: "inputted-value", inputValue: "Godfather" },
-          }),
-        
-      );
+          model,
+          msg: { type: "pressed-input" },
+        }),
+      (model) =>
+        Combobox.update(config, {
+          model,
+          msg: { type: "inputted-value", inputValue: "Godfather" },
+        }),
+    );
 
-    const selectedItem = Combobox.chainUpdates(
-        inputtedText,
-        (model) =>
-            Combobox.update(config, {
-            model,
-            msg: { type: "pressed-item", item: Combobox.toFilteredItems(config, model)[0] },
-            }),
-        );
-  
-    expect(Combobox.toCurrentInputValue(config, inputtedText.model).length).toBeGreaterThan(0)
-    expect(Combobox.toCurrentInputValue(config, selectedItem.model).length).toEqual(0)
+    const selectedItem = Combobox.chainUpdates(inputtedText, (model) =>
+      Combobox.update(config, {
+        model,
+        msg: {
+          type: "pressed-item",
+          item: Combobox.toFilteredItems(config, model)[0],
+        },
+      }),
+    );
+
+    expect(
+      Combobox.toCurrentInputValue(config, inputtedText.model).length,
+    ).toBeGreaterThan(0);
+    expect(
+      Combobox.toCurrentInputValue(config, selectedItem.model).length,
+    ).toEqual(0);
   });
 
   it("selected items should always be in order of selection", () => {
@@ -110,8 +113,7 @@ describe("combobox multi select", () => {
       allItems[2],
       allItems[3],
     ]);
-  })  
-
+  });
 
   it("selected items should always be in order of selection even after inputting", () => {
     const output = Combobox.chainUpdates(
@@ -127,9 +129,9 @@ describe("combobox multi select", () => {
       pressInput,
       (model) => pressItem(model, allItems[2]),
       pressInput,
-      (model) =>  inputValue(model, "Godfather"), 
+      (model) => inputValue(model, "Godfather"),
       (model) => pressItem(model, allItems[3]),
-      (model) =>  inputValue(model, "G"), 
+      (model) => inputValue(model, "G"),
     );
 
     expect(Combobox.toSelectedItems(config, output.model)).toEqual([
@@ -138,7 +140,7 @@ describe("combobox multi select", () => {
       allItems[2],
       allItems[3],
     ]);
-  })
+  });
 
   it("should sort selected items using the sort comparator passed in the config", () => {
     const output = Combobox.chainUpdates(
@@ -154,9 +156,9 @@ describe("combobox multi select", () => {
       pressInput,
       (model) => pressItem(model, allItems[2]),
       pressInput,
-      (model) =>  inputValue(model, "Godfather"), 
+      (model) => inputValue(model, "Godfather"),
       (model) => pressItem(model, allItems[3]),
-      (model) =>  inputValue(model, "G"), 
+      (model) => inputValue(model, "G"),
     );
 
     const configWithSort: typeof config = {
@@ -164,21 +166,15 @@ describe("combobox multi select", () => {
       sortSelectedItems(a, b) {
         return a.year - b.year;
       },
-    }
+    };
 
-    const unsorted  =[
-      allItems[0],
-      allItems[1],
-      allItems[2],
-      allItems[3],
-    ]
-    const expected = [
-      ...unsorted
-    ].sort(configWithSort.sortSelectedItems).reverse()
+    const unsorted = [allItems[0], allItems[1], allItems[2], allItems[3]];
+    const expected = [...unsorted]
+      .sort(configWithSort.sortSelectedItems)
+      .reverse();
 
-    const actual = Combobox.toSelectedItems(configWithSort, output.model)
-  
+    const actual = Combobox.toSelectedItems(configWithSort, output.model);
+
     expect(actual).toEqual(expected);
-  })
-  
+  });
 });

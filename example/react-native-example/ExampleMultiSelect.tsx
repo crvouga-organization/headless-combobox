@@ -45,7 +45,7 @@ export default function ExampleMultiSelect() {
         type: "multi-select",
         selectedItemsDirection: "right-to-left",
       },
-    })
+    }),
   );
 
   const inputRef = useRef<TextInput | null>(null);
@@ -97,7 +97,8 @@ export default function ExampleMultiSelect() {
                 ...(state.isSelectedItemFocused(item)
                   ? styles.chipFocused
                   : {}),
-              }}>
+              }}
+            >
               <Text style={{ color: "inherit" }}>{item.label}</Text>
             </View>
           ))}
@@ -140,12 +141,13 @@ export default function ExampleMultiSelect() {
                   ...(state.itemStatus(item) === "highlighted"
                     ? { backgroundColor: "#ccc" }
                     : state.itemStatus(item) === "selected"
-                    ? styles.suggestionListItemSelected
-                    : state.itemStatus(item) === "selected-and-highlighted"
-                    ? { backgroundColor: "lightblue" }
-                    : { backgroundColor: "transparent" }),
+                      ? styles.suggestionListItemSelected
+                      : state.itemStatus(item) === "selected-and-highlighted"
+                        ? { backgroundColor: "lightblue" }
+                        : { backgroundColor: "transparent" }),
                 }}
-                key={item.id}>
+                key={item.id}
+              >
                 <Text style={{ color: "inherit" }}>{item.label}</Text>
               </View>
             ))}
